@@ -2,21 +2,12 @@
 
 # Ly-ric
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
-![YouTube Music](https://img.shields.io/badge/Source-YouTube_Music-FF0000?logo=youtubemusic&logoColor=white)
-![Controls](https://img.shields.io/badge/Controls-vim--style-019833?logo=vim&logoColor=white)
-![Player](https://img.shields.io/badge/Player-mpv-629C43)
-![Streams](https://img.shields.io/badge/Streams-yt--dlp-CC0000)
-
 > A terminal-based Music player with synced lyrics, radio-style autoplay
 > and vim-style controls.
 
-</div>
+<img src="assets/lyric-banner.svg" alt="banner" width="100%"/>
 
-<p align="center">
-  <img width="1891" height="1003" alt="Lyric terminal UI with synced lyrics" src="https://github.com/user-attachments/assets/6d9088be-3df2-45d9-b4ce-a86a259fbe17" />
-  <img width="1903" height="1013" alt="Lyric search and queue view" src="https://github.com/user-attachments/assets/849ded46-23a7-4913-a382-427f06e1520f" />
-</p>
+</div>
 
 ## Overview
 
@@ -33,11 +24,11 @@ keyboard, with vim-style bindings. Built with Python, mpv, and yt-dlp.
 Every way of listening to YouTube Music on a desktop asks you to give something
 up:
 
-| Approach | What it costs you |
-| --- | --- |
-| Browser tab | Hundreds of megabytes of RAM, video decode for audio you never watch, and lyrics in a second tab you have to keep switching to |
-| Official web player | Mouse-driven, heavyweight, and pauses the moment you close the tab |
-| Generic terminal players | Local files only — no YouTube catalog, no recommendations, no lyrics |
+| Approach                 | What it costs you                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Browser tab              | Hundreds of megabytes of RAM, video decode for audio you never watch, and lyrics in a second tab you have to keep switching to |
+| Official web player      | Mouse-driven, heavyweight, and pauses the moment you close the tab                                                             |
+| Generic terminal players | Local files only — no YouTube catalog, no recommendations, no lyrics                                                           |
 
 This player trades all of that for one terminal window: keyboard-only control,
 audio-only streaming, lyrics in the same pane as playback, and a radio queue
@@ -46,14 +37,14 @@ any remote session.
 
 ## Features
 
-| Feature | What it does |
-| --- | --- |
-| Songs-only search | Queries YouTube Music and returns songs — no random videos, covers, or 10-hour mixes |
-| Audio-only streaming | Streams via mpv, pulling the audio track only — lightweight on bandwidth, no video decode |
-| Synced lyrics | Time-coded lyrics scroll in sync with playback; falls back to plain static lyrics when synced ones are unavailable |
-| Radio queue | When the queue empties, related songs (same artist, other artists, remixes) are auto-queued — endless radio |
-| Full playback control | Next, previous, replay, seek, and pause, all from the keyboard |
-| Full-screen terminal UI | One pane for search, playback, and lyrics — nothing else on screen |
+| Feature                 | What it does                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Songs-only search       | Queries YouTube Music and returns songs — no random videos, covers, or 10-hour mixes                               |
+| Audio-only streaming    | Streams via mpv, pulling the audio track only — lightweight on bandwidth, no video decode                          |
+| Synced lyrics           | Time-coded lyrics scroll in sync with playback; falls back to plain static lyrics when synced ones are unavailable |
+| Radio queue             | When the queue empties, related songs (same artist, other artists, remixes) are auto-queued — endless radio        |
+| Full playback control   | Next, previous, replay, seek, and pause, all from the keyboard                                                     |
+| Full-screen terminal UI | One pane for search, playback, and lyrics — nothing else on screen                                                 |
 
 ## Quick Start
 
@@ -101,13 +92,13 @@ flowchart LR
     REC --> Q
 ```
 
-| Stage | Responsibility |
-| --- | --- |
-| Search | Queries YouTube Music with a songs-only filter, so results are tracks — not videos that happen to contain the song's name |
-| Stream resolution | yt-dlp resolves the audio-only stream URL for the selected track |
-| Playback | mpv plays it — a battle-tested audio engine, so the Python layer never touches audio decoding itself |
-| Lyrics | Time-coded lyrics scroll against the live playback position read from mpv |
-| Radio | When the queue runs dry, the recommendation engine appends related tracks |
+| Stage             | Responsibility                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Search            | Queries YouTube Music with a songs-only filter, so results are tracks — not videos that happen to contain the song's name |
+| Stream resolution | yt-dlp resolves the audio-only stream URL for the selected track                                                          |
+| Playback          | mpv plays it — a battle-tested audio engine, so the Python layer never touches audio decoding itself                      |
+| Lyrics            | Time-coded lyrics scroll against the live playback position read from mpv                                                 |
+| Radio             | When the queue runs dry, the recommendation engine appends related tracks                                                 |
 
 The division of labor is the design: Python orchestrates, mpv plays, yt-dlp
 resolves, YouTube Music recommends. No component does another's job.
@@ -136,29 +127,29 @@ context switch, no copying a song title into a search engine.
 
 Vim-style bindings throughout. The defaults:
 
-| Key | Action |
-| --- | --- |
-| `/` | Search |
+| Key       | Action                  |
+| --------- | ----------------------- |
+| `/`       | Search                  |
 | `j` / `k` | Move down / up the list |
-| `Enter` | Play selected track |
-| `Space` | Pause / resume |
-| `n` | Next track |
-| `p` | Previous track |
-| `r` | Replay from the start |
+| `Enter`   | Play selected track     |
+| `Space`   | Pause / resume          |
+| `n`       | Next track              |
+| `p`       | Previous track          |
+| `r`       | Replay from the start   |
 | `h` / `l` | Seek backward / forward |
-| `q` | Quit |
+| `q`       | Quit                    |
 
 Press `?` in-app for the live binding list.
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Language | Python 3.9+ |
-| Audio playback | mpv (audio-only streaming) |
-| Stream resolution | yt-dlp |
-| Catalog and recommendations | YouTube Music |
-| Interface | Full-screen terminal UI with vim-style controls |
+| Layer                       | Technology                                      |
+| --------------------------- | ----------------------------------------------- |
+| Language                    | Python 3.9+                                     |
+| Audio playback              | mpv (audio-only streaming)                      |
+| Stream resolution           | yt-dlp                                          |
+| Catalog and recommendations | YouTube Music                                   |
+| Interface                   | Full-screen terminal UI with vim-style controls |
 
 ## Project Structure
 
@@ -275,7 +266,13 @@ because you stopped typing.
 - There is no offline caching; playback requires a connection.
 - Intended for personal use.
 
-#### Please consider giving a star if you like this project 
+<<<<<<< HEAD
+
+#### Please consider giving a star if you like this project
+
+=======
+
+> > > > > > > 2dd8811 (fix: project thumbnail)
 
 <div align="center">
 
