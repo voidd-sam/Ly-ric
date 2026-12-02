@@ -5,7 +5,7 @@
 > A terminal-based Music player with synced lyrics, radio-style autoplay
 > and vim-style controls.
 
-<img src="assets/lyric-banner.svg" alt="banner" width="100%"/>
+<img src="assets/lyric-banner.png" alt="banner" width="100%"/>
 
 </div>
 
